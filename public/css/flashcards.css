@@ -157,7 +157,7 @@ nav {
   border: 1px solid var(--FADED-COLOR);
   border-radius: 4px;
   padding: 1px 5px;
-  font-size: 11px;
+  font-size: var(--X-SMALL);
   color: var(--FADED-COLOR);
 }
 
@@ -245,5 +245,5 @@ nav {
   border: 1px solid var(--FADED-COLOR);
   border-radius: 3px;
   padding: 1px 5px;
-  font-size: 11px;
+  font-size: var(--X-SMALL);
 }

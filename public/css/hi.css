@@ -68,7 +68,7 @@ main {
   border: 1px solid var(--FONT-COLOR);
   border-radius: 8px;
   color: var(--FONT-COLOR);
-  font-size: 14px;
+  font-size: var(--SMALL);
   font-weight: var(--NORMAL);
   transition: all 0.2s ease;
 }
