@@ -9,7 +9,7 @@
   --BROWN: #986801;
   --BLUE: #4078f2;
   --FADED-COLOR: rgb(31, 31, 31, 0.7);
-  --BACKGROUND-COLOR: #fdfdfd;
+  --BACKGROUND-COLOR: #fcfaf6;
   --DOT-GRID-IMAGE: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M1 1H32M1 1V32' stroke='%23B7B7B7' stroke-opacity='0.2'/%3E%3Ccircle cx='1' cy='1' r='1' fill='%23000' fill-opacity='0.15'/%3E%3C/svg%3E");
   --X-SMALL: 12px;
   --SMALL: 14px;
@@ -23,7 +23,7 @@
 .dark-theme {
   --FONT-COLOR: #f1f1f1;
   --FADED-COLOR: rgb(241, 241, 241, 0.7);
-  --BACKGROUND-COLOR: #1f1f1f;
+  --BACKGROUND-COLOR: #1f1e1c;
   --DOT-GRID-IMAGE: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M1 1H32M1 1V32' stroke='%23B7B7B7' stroke-opacity='0.1'/%3E%3Ccircle cx='1' cy='1' r='1' fill='%23FFF' fill-opacity='0.18'/%3E%3C/svg%3E");
   --LIGHT-DARK-TOGGLE: #fbd38d;
   --LIGHT-PURPLE: #b589d6;
@@ -199,7 +199,7 @@ nav a {
   }
 
   #nn-animation canvas {
-    filter: blur(1px);
+    filter: blur(1.5px);
   }
 }
 
@@ -216,6 +216,32 @@ nav a {
 @media screen and (max-width: 900px) {
   .dot-grid {
     background-size: 8px 8px;
+  }
+}
+
+/* On desktop, stretch the grid across the full content width while the graph
+   stays in the right half. #nn-animation is the right 50% of <main>, so the
+   pseudo-element extends one container-width to the left. Its height matches
+   Graph.height(400) in nn-animation.js. */
+@media screen and (min-width: 901px) {
+  #nn-animation .dot-grid {
+    background-image: none;
+    box-shadow: none;
+  }
+
+  #nn-animation::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    right: 0;
+    height: 400px;
+    z-index: -1;
+    background-image: var(--DOT-GRID-IMAGE);
+    background-size: 16px 16px;
+    box-shadow:
+      inset 0 0 40px 15px var(--BACKGROUND-COLOR),
+      inset 0 0 50px var(--BACKGROUND-COLOR);
   }
 }
 

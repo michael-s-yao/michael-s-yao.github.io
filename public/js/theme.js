@@ -3,8 +3,8 @@
 // otherwise the system preference is followed.
 (function () {
   var KEY = "theme";
-  var LIGHT_BG = "#fdfdfd";
-  var DARK_BG = "#1f1f1f";
+  var LIGHT_BG = "#fcfaf6";
+  var DARK_BG = "#1f1e1c";
   var root = document.documentElement;
   var media = window.matchMedia
     ? window.matchMedia("(prefers-color-scheme: dark)")
