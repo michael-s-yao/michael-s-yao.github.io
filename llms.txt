@@ -6,7 +6,7 @@ Michael Yao is an MD-PhD candidate at the University of Pennsylvania leveraging 
 
 [CV](https://www.michaelsyao.com/public/cv.pdf)
 
-Currently: Medical student, Research scientist
+Currently: Research scientist, Medical student
 
 I am an MD-PhD candidate at the [University of Pennsylvania](https://ai.upenn.edu/) and Research Scientist at [Abridge](https://www.abridge.com). My research focuses on **trustworthy machine learning** and how we can reliably use clinical ML systems under distribution shift. I am interested in how to leverage [prior knowledge](https://arxiv.org/abs/2509.20975) and [statistical methods](https://proceedings.mlr.press/v267/yao25b.html) to help algorithms better [generalize to new distributions](https://openreview.net/forum?id=STrpbhrvt3), and how we can use these methods to improve **clinical decision support** in [rare disease diagnostics](https://www.nature.com/articles/s41467-025-58801-7) and [hospital workflows](https://www.nature.com/articles/s43856-025-01061-9). I also seek to better understand the [types of distribution shift](https://doi.org/10.1093/jamiaopen/ooag173) observed in clinical practice, and am also working to improve physician AI literacy in [medical education](https://mededu.jmir.org/2025/1/e63602).
 
@@ -52,7 +52,7 @@ I was advised by [Osbert Bastani](https://trustml.github.io) and [James Gee](htt
 
 ## Outreach
 
-I designed and run a short course on the [fundamentals of ML for medical students](https://www.med.upenn.edu/eamc). I currently serve as a president of the [Penn HealthX](https://www.pennhealthx.com/) student group, and have previously served as Vice Chair of the Technology Committee for the [American Physician Scientists Association (APSA)](https://www.physicianscientists.org) and as Director of Data Science and AI for [MDplus](http://ai.mdplus.community). At Penn, I am involved in a number of mentorship and outreach initiatives and have served on both the Admissions Committee and AI Curriculum Steering Committee for the School of Medicine.
+I designed and run a short course on the [fundamentals of ML for medical students](https://www.med.upenn.edu/eamc). I am currently a Co-President of Penn's Medical Education Club, and have previously served as a Co-President of the [Penn HealthX](https://www.pennhealthx.com/) student group, Vice Chair of the Technology Committee for the [American Physician Scientists Association (APSA)](https://www.physicianscientists.org), and Director of Data Science and AI for [MDplus](http://ai.mdplus.community). At Penn, I am involved in a number of mentorship and outreach initiatives and have served on both the Admissions Committee and AI Curriculum Steering Committee for the School of Medicine.
 
 I am actively involved in Penn's interview and recruitment process for medical school admissions. I set aside half an hour a week to meet with current students for pro bono feedback on applications and general college advice, especially for underrepresented students from minority backgrounds. I also enjoy working with and mentoring students on interesting research projects. If you're interested in connecting, please reach out to me via email.
 
