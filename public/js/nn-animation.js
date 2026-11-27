@@ -39,9 +39,8 @@ if (Graph) {
   Graph.enableNavigationControls(false);
   Graph.enablePointerInteraction(false);
   Graph.showNavInfo(false);
-  Graph.backgroundColor(
-    document.documentElement.classList.contains("dark-theme") ? "#1f1f1f" : "#fdfdfd"
-  );
+  // Transparent so the .dot-grid background on the container shows through.
+  Graph.backgroundColor("rgba(0, 0, 0, 0)");
 
   Graph.cameraPosition({ z: distance });
 
@@ -72,10 +71,3 @@ if (Graph) {
     Graph.refresh();
   });
 }
-
-document.addEventListener("themechange", e => {
-  if (!Graph)
-    return;
-  Graph.backgroundColor(e.detail.dark ? "#1f1f1f" : "#fdfdfd");
-  Graph.refresh();
-});
