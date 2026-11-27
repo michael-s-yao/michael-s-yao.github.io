@@ -39,11 +39,9 @@ if (Graph) {
   Graph.enableNavigationControls(false);
   Graph.enablePointerInteraction(false);
   Graph.showNavInfo(false);
-  if (document.getElementsByTagName("html")[0].className.includes("dark-theme")) {
-    Graph.backgroundColor("#1f1f1f");
-  } else {
-    Graph.backgroundColor("#fdfdfd");
-  }
+  Graph.backgroundColor(
+    document.documentElement.classList.contains("dark-theme") ? "#1f1f1f" : "#fdfdfd"
+  );
 
   Graph.cameraPosition({ z: distance });
 
@@ -75,20 +73,9 @@ if (Graph) {
   });
 }
 
-document.getElementsByClassName("light-dark-toggle")[0].onclick = function () {
-  var body = document.getElementsByTagName("html")[0];
-
-  if (body.className.includes("dark-theme")) {
-    body.className = "";
-    document.getElementById("light-dark-toggle-icon").className = "fa fa-moon-o";
-    if (Graph)
-      Graph.backgroundColor("#fdfdfd");
-  } else {
-    body.className += " dark-theme";
-    document.getElementById("light-dark-toggle-icon").className = "fa fa-sun-o";
-    if (Graph)
-      Graph.backgroundColor("#1f1f1f");
-  }
-  if (Graph)
-    Graph.refresh();
-}
+document.addEventListener("themechange", e => {
+  if (!Graph)
+    return;
+  Graph.backgroundColor(e.detail.dark ? "#1f1f1f" : "#fdfdfd");
+  Graph.refresh();
+});

@@ -3,3 +3,5 @@ Allow: /
 
 Disallow: /*?ref=*
 Disallow: /*?utm_source=*
+
+Sitemap: https://www.michaelsyao.com/sitemap.xml

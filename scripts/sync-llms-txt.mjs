@@ -17,6 +17,18 @@ const ICON_LABELS = {
   "fa-graduation-cap": "Google Scholar",
 };
 
+// Fail loudly if the page structure changed and a regex stopped matching,
+// rather than silently writing an incomplete llms.txt.
+function expect(value, what) {
+  const empty = value == null || (Array.isArray(value) && value.length === 0) || value === "";
+  if (empty) {
+    throw new Error(
+      `sync-llms-txt: could not extract ${what}. Did the markup in index.html or public/js/cv.js change?`
+    );
+  }
+  return value;
+}
+
 function resolveUrl(href) {
   if (/^https?:\/\//.test(href)) return href;
   return `${BASE_URL}/${href.replace(/^\//, "")}`;
@@ -56,8 +68,11 @@ function loadCvData() {
   };
   vm.createContext(sandbox);
   vm.runInContext(source, sandbox, { filename: "cv.js" });
-  const { all_history, all_changelog, all_teaching } = sandbox;
-  return { all_history, all_changelog, all_teaching };
+  return {
+    all_history: expect(sandbox.all_history, "all_history from cv.js"),
+    all_changelog: expect(sandbox.all_changelog, "all_changelog from cv.js"),
+    all_teaching: expect(sandbox.all_teaching, "all_teaching from cv.js"),
+  };
 }
 
 function extractBetween(html, startMarker, endMarker) {
@@ -77,13 +92,13 @@ function loadIndexData() {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
   const h1Match = html.match(/<h1>([^<]+)<\/h1>/);
-  const aboutSummary = h1Match[1].trim();
+  const aboutSummary = expect(h1Match, "<h1> summary")[1].trim();
 
   const cvHrefMatch = html.match(/<a href="([^"]+)" download=/);
-  const cvUrl = resolveUrl(cvHrefMatch[1]);
+  const cvUrl = resolveUrl(expect(cvHrefMatch, "CV download link")[1]);
 
   const statusMatch = html.match(/<label>Currently<\/label>\s*<h2>([^<]+)<\/h2>/);
-  const currently = statusMatch[1]
+  const currently = expect(statusMatch, "\"Currently\" status")[1]
     .split("&bull;")
     .map((part) => part.replace(/&nbsp;/g, " ").trim())
     .filter(Boolean)
@@ -91,9 +106,11 @@ function loadIndexData() {
 
   const introHtml = extractBetween(html, '<div class="two-box-intro">', '<img id="headshot"');
   const [introBio, introAdvisors] = matchAllParagraphs(introHtml);
+  expect(introBio, "intro bio paragraph");
+  expect(introAdvisors, "intro advisors paragraph");
 
   const outreachHtml = extractBetween(html, '<h2 id="outreach">', "</main>");
-  const outreachParas = matchAllParagraphs(outreachHtml);
+  const outreachParas = expect(matchAllParagraphs(outreachHtml), "outreach paragraphs");
 
   const socials = [];
   const socialItemRe = /<div\s+class="social-item [lmr]"\s+onclick="window\.open\('([^']+)'[^)]*\);?"\s*>([\s\S]*?)<\/div>/g;
@@ -108,6 +125,8 @@ function loadIndexData() {
     const target = icon === "fa-envelope" ? textMatch[1].replace(/\s+/g, " ").trim() : url;
     socials.push(`  - [${label}](${target})`);
   }
+
+  expect(socials, "social links");
 
   return { aboutSummary, cvUrl, currently, introBio, introAdvisors, outreachParas, socials };
 }

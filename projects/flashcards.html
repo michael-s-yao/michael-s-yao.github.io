@@ -4,14 +4,23 @@
     <title>CSV Anki</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C2BT0TXRQ5"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-C2BT0TXRQ5');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@500&display=swap" rel="stylesheet">
     <!-- Insert any fonts here. -->
-    <script src="https://use.fontawesome.com/cefbebdc70.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" type="text/css" href="/public/css/index.css">
     <link rel="stylesheet" type="text/css" href="/public/css/flashcards.css">
-    <meta name="theme-color" content="#f1f1f1;">
+    <meta name="theme-color" content="#fdfdfd">
+    <script src="/public/js/theme.js"></script>
   </head>
   <body>
     <div class="light-dark-toggle"><i id="light-dark-toggle-icon" class="fa fa-moon-o"></i></div>
@@ -32,8 +41,6 @@
     <footer>
       <p>&#169;<span id="year"></span> Michael Yao. All rights reserved.</p>
     </footer>
-    <script type="module" src="/public/js/nn-animation.js"></script>
-    <script type="text/javascript" src="/public/js/color.js"></script>
     <script type="text/javascript" src="/public/js/footer.js"></script>
     <script type="text/javascript" src="/public/js/flashcards.js"></script>
 </body>
